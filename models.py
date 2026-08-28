@@ -5,6 +5,13 @@ from database import conectar
 def hash_senha(senha):
     return hashlib.sha256(senha.encode()).hexdigest()
 
+def validar_cpf(cpf):
+    cpf_limpo = cpf.replace(".", "").replace("-", "")
+    if len(cpf_limpo) == 11 and cpf_limpo.isdigit():
+        return True
+    else:
+        return False
+
 class Usuario:
     def __init__(self, id, nome, cpf, saldo):
         self.id = id
@@ -16,6 +23,9 @@ class Usuario:
     
 class Banco:
     def cadastrar_usuario(self, nome, cpf, senha):
+        if not validar_cpf(cpf):
+            print("CPF inválido. Use 11 dígitos numéricos.")
+            return False
         conexao = conectar()
         cursor = conexao.cursor()
         try:

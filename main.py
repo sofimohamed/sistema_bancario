@@ -30,7 +30,7 @@ def fluxo_cadastro():
     if banco.cadastrar_usuario(nome, cpf, senha):
         print("Cadastro realizado com sucesso! Agora faça login.")
     else:
-        print("Não foi possível cadastrar (CPF já existe?).")
+        print("Cadastro não realizado.")
 
 def fluxo_login():
     print("\n--- Login ---")
